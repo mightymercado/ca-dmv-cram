@@ -1,0 +1,1337 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#EEF1F4">
+<title>California Knowledge Test Cram</title>
+<style>
+  :root{
+    --paper:#F4F6F3; --surface:#FFFFFF; --surface2:#EDF1EC;
+    --ink:#161B18; --soft:#59635C; --faint:#8A958D;
+    --rule:#D6DDD7; --rule2:#E6EBE6;
+    --accent:#1E6B47; --accent-bg:#E1EFE7;
+    --warn:#8A5A00; --warn-bg:#FBF0D9;
+    --danger:#A5352F;
+    --shadow:0 1px 2px rgba(22,27,24,.05),0 3px 12px rgba(22,27,24,.05);
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#0F1412; --surface:#181F1B; --surface2:#202823;
+      --ink:#E7EDE9; --soft:#94A099; --faint:#6C7973;
+      --rule:#2A342E; --rule2:#222B26;
+      --accent:#5DBE8E; --accent-bg:#16281F;
+      --warn:#D8A63F; --warn-bg:#2A2213;
+      --danger:#E07C74;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 3px 12px rgba(0,0,0,.3);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#0F1412; --surface:#181F1B; --surface2:#202823;
+    --ink:#E7EDE9; --soft:#94A099; --faint:#6C7973;
+    --rule:#2A342E; --rule2:#222B26;
+    --accent:#5DBE8E; --accent-bg:#16281F;
+    --warn:#D8A63F; --warn-bg:#2A2213;
+    --danger:#E07C74;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 3px 12px rgba(0,0,0,.3);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+       font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:780px;margin:0 auto;padding:26px 18px 90px}
+
+  header.mast{border-bottom:2px solid var(--ink);padding-bottom:16px}
+  .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;
+           color:var(--faint);margin:0 0 8px}
+  h1{font-size:clamp(26px,5.6vw,36px);line-height:1.07;letter-spacing:-.02em;font-weight:800;
+      margin:0 0 10px;text-wrap:balance}
+  .sub{margin:0;color:var(--soft);font-size:14.5px;max-width:62ch}
+  .scoreline{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-family:var(--mono);font-size:12px;
+             color:var(--soft);letter-spacing:.02em}
+  .scoreline b{color:var(--ink);font-weight:700}
+
+  nav.tabs{display:flex;gap:6px;margin:22px 0 4px;position:sticky;top:0;z-index:5;
+           background:var(--paper);padding:10px 0;border-bottom:1px solid var(--rule)}
+  .tab{flex:1;padding:9px 10px;border:1px solid var(--rule);background:var(--surface);
+       color:var(--soft);border-radius:4px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+  .tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .panel[hidden]{display:none}
+
+  .block{margin:26px 0 0}
+  .block h3{font-size:17px;font-weight:750;letter-spacing:-.01em;margin:0 0 4px}
+  .secnote{margin:0 0 12px;color:var(--soft);font-size:13.5px;max-width:60ch}
+  .ftable{border:1px solid var(--rule);border-radius:5px;overflow:hidden;background:var(--surface);
+          box-shadow:var(--shadow)}
+  .frow{display:grid;grid-template-columns:minmax(96px,168px) 1fr;gap:14px;padding:11px 14px;
+        border-bottom:1px solid var(--rule2);align-items:baseline}
+  .frow:last-child{border-bottom:0}
+  .fkey{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--accent);
+        font-variant-numeric:tabular-nums;word-break:break-word}
+  .fval{font-size:14px;color:var(--ink)}
+  @media (max-width:520px){ .frow{grid-template-columns:1fr;gap:3px} }
+
+  ul.qlist{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .qcard{background:var(--surface);border:1px solid var(--rule);border-radius:5px;
+         box-shadow:var(--shadow);overflow:hidden}
+  .qhead{display:flex;gap:11px;align-items:flex-start;width:100%;padding:13px 14px;background:none;
+         border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+  .qhead:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .qnum{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--faint);
+        min-width:20px;padding-top:3px}
+  .qtext{flex:1;font-size:14.8px;font-weight:600;letter-spacing:-.005em}
+  .chev{color:var(--faint);transition:transform .16s ease;padding-top:2px}
+  .qhead[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .qbody{display:none;padding:0 14px 14px 45px}
+  .qcard.open .qbody{display:block}
+  ul.opts{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:5px}
+  .opt{display:flex;gap:9px;padding:8px 11px;border-radius:4px;background:var(--surface2);
+       font-size:13.8px;color:var(--soft);border:1px solid transparent}
+  .opt.correct{background:var(--accent-bg);border-color:var(--accent);color:var(--ink);font-weight:600}
+  .mk{font-family:var(--mono);color:var(--accent);font-weight:700;min-width:12px}
+  .exp{margin:0;font-size:13.6px;color:var(--soft);border-left:2px solid var(--accent);
+       padding-left:11px;line-height:1.5}
+  .exp b{color:var(--ink)}
+  .trapflag{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.09em;
+            text-transform:uppercase;color:var(--warn);background:var(--warn-bg);
+            border:1px solid var(--warn);border-radius:2px;padding:1px 4px;margin-left:7px;
+            vertical-align:middle;white-space:nowrap}
+
+  .fcwrap{margin-top:20px}
+  .fcard{background:var(--surface);border:1px solid var(--rule);border-radius:7px;
+         box-shadow:var(--shadow);min-height:210px;display:flex;align-items:center;
+         justify-content:center;text-align:center;padding:28px 24px;cursor:pointer;
+         transition:border-color .15s ease}
+  .fcard:hover{border-color:var(--accent)}
+  .fcard:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .fcfront{font-size:19px;font-weight:650;letter-spacing:-.01em;max-width:34ch}
+  .fcback{font-size:24px;font-weight:750;color:var(--accent);letter-spacing:-.015em;max-width:30ch}
+  .fchint{margin-top:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+          text-transform:uppercase;color:var(--faint)}
+  .fcbar{display:flex;gap:8px;align-items:center;margin-top:14px}
+  .fcbtn{padding:9px 14px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);
+         border-radius:4px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+  .fcbtn:hover{border-color:var(--accent)}
+  .fcbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .fccount{flex:1;text-align:center;font-family:var(--mono);font-size:12px;color:var(--soft);
+           font-variant-numeric:tabular-nums}
+
+  figure{margin:0}
+  figcaption{margin-top:7px;font-size:12.4px;color:var(--soft);line-height:1.4}
+  figcaption b{display:block;color:var(--ink);font-size:13px;font-weight:700;margin-bottom:1px}
+  figcaption span{display:block}
+  .wide{margin:14px 0 0;padding:16px 14px;background:var(--surface);border:1px solid var(--rule);
+        border-radius:6px;box-shadow:var(--shadow)}
+  .wide svg{width:100%;height:auto;max-width:100%;color:var(--ink)}
+  .wide figcaption{margin-top:10px;max-width:62ch}
+
+  .signgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px;
+            margin-top:14px}
+  .sgn{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:12px 10px;
+       text-align:center;box-shadow:var(--shadow)}
+  .sgn svg{width:60px;height:60px;display:block;margin:0 auto 8px}
+  .sgn figcaption{font-size:11.6px;text-align:center}
+  .sgn figcaption b{font-size:12.2px}
+
+  .lanegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:12px;
+            margin-top:14px}
+  .lane{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:11px 12px;
+        box-shadow:var(--shadow);color:var(--ink)}
+  .lane svg{width:100%;height:auto;display:block}
+  .lane figcaption{margin-top:8px;font-size:12px}
+
+  .curbs{margin-top:14px;border:1px solid var(--rule);border-radius:6px;overflow:hidden;
+         background:var(--surface);box-shadow:var(--shadow)}
+  .curbrow{display:grid;grid-template-columns:34px 78px 1fr;gap:12px;align-items:center;
+           padding:10px 13px;border-bottom:1px solid var(--rule2)}
+  .curbrow:last-child{border-bottom:0}
+  .swatch{width:30px;height:18px;border-radius:3px;border:1px solid rgba(0,0,0,.35);display:block}
+  .curbname{font-weight:700;font-size:13.6px}
+  .curbrule{font-size:13.2px;color:var(--soft)}
+
+  .hillgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:12px;margin-top:14px}
+  .hill{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:11px;
+        box-shadow:var(--shadow);color:var(--ink)}
+  .hill svg{width:100%;height:auto;display:block}
+  .hill figcaption{margin-top:7px;font-size:11.8px}
+
+  .spdgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px;margin-top:14px}
+  .spd{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:12px 10px;
+       text-align:center;box-shadow:var(--shadow)}
+  .spd svg{width:62px;height:80px;display:block;margin:0 auto 8px}
+  .spd figcaption{font-size:11.8px;text-align:center}
+
+  .ptable{border:1px solid var(--rule);border-radius:5px;background:var(--surface);
+          box-shadow:var(--shadow);overflow:hidden}
+  .prow{display:flex;gap:14px;padding:13px 15px;border-bottom:1px solid var(--rule2);align-items:flex-start}
+  .prow:last-child{border-bottom:0}
+  .ppct{font-family:var(--mono);font-size:19px;font-weight:700;color:var(--danger);
+        font-variant-numeric:tabular-nums;min-width:58px;line-height:1.15}
+  .ppct span{font-size:11px;opacity:.7;margin-left:1px}
+  .ptitle{font-size:14.8px;font-weight:700;margin-bottom:3px}
+  .pnote{margin:0;font-size:13.4px;color:var(--soft);line-height:1.48}
+  .pnote b{color:var(--ink)}
+  .callout{background:var(--warn-bg);border:1px solid var(--warn);border-radius:5px;
+           padding:13px 15px;margin:20px 0 0}
+  .callout h4{margin:0 0 5px;font-size:14px;font-weight:700;color:var(--ink)}
+  .callout p{margin:0;font-size:13.5px;color:var(--ink);opacity:.9}
+  footer{margin-top:44px;padding-top:15px;border-top:1px solid var(--rule);
+         font-size:12px;color:var(--faint);line-height:1.5}
+  a{color:var(--accent)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <p style="margin:0 0 14px"><a href="index.html" style="font-size:14px;text-decoration:none">← Back to the video</a></p>
+  <header class="mast">
+    <p class="eyebrow">Class C · night before</p>
+    <h1>California Knowledge Test Cram</h1>
+    <p class="sub">Every question below is a real one, pulled from the DMV’s four official Class&nbsp;C
+      sample tests. Answers and explanations are checked against the California Driver Handbook.</p>
+    <div class="scoreline">
+      <span>Test is <b>36 questions</b></span>
+      <span><b>30</b> correct to pass</span>
+      <span><b>3</b> attempts per application</span>
+      <span>Road test <b>waived</b></span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true"  data-p="study">Study guide</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="quiz">37 real questions</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="signs">Signs &amp; lines</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="cards">Flashcards</button>
+  </nav>
+
+  <div class="panel" id="study">
+    <div class="callout">
+      <h4>You already drive well — that isn’t what this tests</h4>
+      <p>Coming from another state, the risk isn’t judgment, it’s California’s specific numbers and its few
+        genuinely counterintuitive rules. Read this section, then go straight to the questions marked
+        <span class="trapflag">trap</span> — those are the ones that catch confident drivers.</p>
+    </div>
+    <section class="block">
+      <h3>Where people actually fail</h3>
+      <p class="secnote">Miss rates from 40,683 California test-takers over the last 30 days. If you
+        only have an hour, spend it top-down.</p>
+      <div class="ptable"><div class="prow"><div class="ppct">27.4<span>%</span></div><div class="pbody"><div class="ptitle">Lane changes &amp; passing</div><p class="pnote">Mirrors → signal → blind spot → move. Left lane on a multi-lane highway is for passing. Never cross double solid yellow to pass. On a two-lane road you <b>must</b> use a turnout when five or more vehicles are stacked behind you.</p></div></div><div class="prow"><div class="ppct">25.8<span>%</span></div><div class="pbody"><div class="ptitle">Highway driving</div><p class="pnote">Use the acceleration lane to match traffic speed <i>before</i> merging. HOV signs state the occupancy and the hours. California's Clean Air Vehicle decals expired 30 Sept 2025 — they no longer buy a solo driver HOV access.</p></div></div><div class="prow"><div class="ppct">24.3<span>%</span></div><div class="pbody"><div class="ptitle">Warning signs</div><p class="pnote">Yellow diamond = condition ahead. The advisory speed on a small plate below is a recommendation for that condition. A yellow <b>pennant</b> on the left means No Passing Zone. Orange = construction, and fines double in an active work zone.</p></div></div><div class="prow"><div class="ppct">23.7<span>%</span></div><div class="pbody"><div class="ptitle">Adverse conditions</div><p class="pnote">Tule fog: low beams, slow down, and if you genuinely can't see, pull <i>completely</i> off the road. Roads are slickest in the first minutes of rain after a dry spell. In heavy rain, follow the tire tracks of the car ahead.</p></div></div><div class="prow"><div class="ppct">23.6<span>%</span></div><div class="pbody"><div class="ptitle">Laws &amp; penalties</div><p class="pnote">Zero tolerance is 0.01% under 21 — stricter than most states' 0.02%. Refusing a chemical test after a DUI arrest is an automatic one-year suspension. Hit-and-run causing injury is a felony.</p></div></div></div>
+    </section>
+
+    <section class="block">
+      <h3>Speed limits you won't see posted</h3>
+      <p class="secnote">These apply even with no sign in sight — which is exactly why they're tested.</p>
+      <div class="spdgrid"><figure class="spd"><svg viewBox="0 0 84 108" role="img" aria-label="15 miles per hour: Blind intersection · alley · uncontrolled rail crossing">
+  <rect x="4" y="4" width="76" height="100" rx="5" fill="#fff" stroke="#1A1A1A" stroke-width="3"/>
+  <text x="42" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#1A1A1A" font-family="system-ui,sans-serif">SPEED</text>
+  <text x="42" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#1A1A1A" font-family="system-ui,sans-serif">LIMIT</text>
+  <text x="42" y="86" text-anchor="middle" font-size="38" font-weight="800" fill="#1A1A1A" font-family="system-ui,sans-serif">15</text>
+  </svg><figcaption><span>Blind intersection · alley · uncontrolled rail crossing</span></figcaption></figure><figure class="spd"><svg viewBox="0 0 84 108" role="img" aria-label="25 miles per hour: Business &amp; residential · school zone within 500 ft · near a senior centre">
+  <rect x="4" y="4" width="76" height="100" rx="5" fill="#fff" stroke="#1A1A1A" stroke-width="3"/>
+  <text x="42" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#1A1A1A" font-family="system-ui,sans-serif">SPEED</text>
+  <text x="42" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#1A1A1A" font-family="system-ui,sans-serif">LIMIT</text>
+  <text x="42" y="86" text-anchor="middle" font-size="38" font-weight="800" fill="#1A1A1A" font-family="system-ui,sans-serif">25</text>
+  </svg><figcaption><span>Business &amp; residential · school zone within 500 ft · near a senior centre</span></figcaption></figure><figure class="spd"><svg viewBox="0 0 84 108" role="img" aria-label="55 miles per hour: Two-lane undivided highway, unless posted">
+  <rect x="4" y="4" width="76" height="100" rx="5" fill="#fff" stroke="#1A1A1A" stroke-width="3"/>
+  <text x="42" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#1A1A1A" font-family="system-ui,sans-serif">SPEED</text>
+  <text x="42" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#1A1A1A" font-family="system-ui,sans-serif">LIMIT</text>
+  <text x="42" y="86" text-anchor="middle" font-size="38" font-weight="800" fill="#1A1A1A" font-family="system-ui,sans-serif">55</text>
+  </svg><figcaption><span>Two-lane undivided highway, unless posted</span></figcaption></figure><figure class="spd"><svg viewBox="0 0 84 108" role="img" aria-label="65 miles per hour: Most freeways — but only in ideal conditions">
+  <rect x="4" y="4" width="76" height="100" rx="5" fill="#fff" stroke="#1A1A1A" stroke-width="3"/>
+  <text x="42" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#1A1A1A" font-family="system-ui,sans-serif">SPEED</text>
+  <text x="42" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#1A1A1A" font-family="system-ui,sans-serif">LIMIT</text>
+  <text x="42" y="86" text-anchor="middle" font-size="38" font-weight="800" fill="#1A1A1A" font-family="system-ui,sans-serif">65</text>
+  </svg><figcaption><span>Most freeways — but only in ideal conditions</span></figcaption></figure></div>
+    </section>
+
+    <section class="block">
+      <h3>Every distance that matters</h3>
+      <figure class="wide">
+<svg viewBox="0 0 620 150" role="img" aria-label="What happens at 100, 200, 300 and 500 feet">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+  <line x1="40" y1="104" x2="590" y2="104" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)" opacity=".55"/>
+  <line x1="60" y1="96" x2="60" y2="112" stroke="currentColor" stroke-width="1.5" opacity=".55"/><line x1="180" y1="96" x2="180" y2="112" stroke="currentColor" stroke-width="1.5" opacity=".55"/><line x1="300" y1="96" x2="300" y2="112" stroke="currentColor" stroke-width="1.5" opacity=".55"/><line x1="470" y1="96" x2="470" y2="112" stroke="currentColor" stroke-width="1.5" opacity=".55"/>
+  <text x="60" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" font-family="ui-monospace,monospace">100 ft</text><text x="180" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" font-family="ui-monospace,monospace">200 ft</text><text x="300" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" font-family="ui-monospace,monospace">300 ft</text><text x="470" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" font-family="ui-monospace,monospace">500 ft</text>
+  <text x="60"  y="40" text-anchor="middle" font-size="11.5" fill="currentColor" font-family="system-ui,sans-serif">signal before</text>
+  <text x="60"  y="56" text-anchor="middle" font-size="11.5" fill="currentColor" font-family="system-ui,sans-serif">a turn</text>
+  <text x="60"  y="74" text-anchor="middle" font-size="11.5" fill="currentColor" opacity=".7" font-family="system-ui,sans-serif">no passing zone</text>
+  <text x="180" y="40" text-anchor="middle" font-size="11.5" fill="currentColor" font-family="system-ui,sans-serif">enter bike lane</text>
+  <text x="180" y="56" text-anchor="middle" font-size="11.5" fill="currentColor" font-family="system-ui,sans-serif">before a right turn</text>
+  <text x="180" y="74" text-anchor="middle" font-size="11.5" fill="currentColor" opacity=".7" font-family="system-ui,sans-serif">U-turn visibility</text>
+  <text x="300" y="40" text-anchor="middle" font-size="11.5" fill="currentColor" font-family="system-ui,sans-serif">dim high beams</text>
+  <text x="300" y="56" text-anchor="middle" font-size="11.5" fill="currentColor" font-family="system-ui,sans-serif">when following</text>
+  <text x="470" y="40" text-anchor="middle" font-size="11.5" fill="currentColor" font-family="system-ui,sans-serif">dim high beams</text>
+  <text x="470" y="56" text-anchor="middle" font-size="11.5" fill="currentColor" font-family="system-ui,sans-serif">for oncoming traffic</text>
+  <text x="470" y="74" text-anchor="middle" font-size="11.5" fill="currentColor" opacity=".7" font-family="system-ui,sans-serif">school zone radius</text>
+</svg>
+<figcaption>Four distances carry nearly every distance question. 500 ft does double duty.</figcaption>
+</figure>
+    </section>
+
+    <section class="block">
+      <h3>The one that catches everybody</h3>
+      <figure class="wide">
+<svg viewBox="0 0 620 210" role="img" aria-label="Right turn across a bike lane is wrong; merging into the bike lane first is correct">
+  <defs><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <path d="M0 0 L10 5 L0 10 z" fill="#B01B2E"/></marker>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <path d="M0 0 L10 5 L0 10 z" fill="#1E6B47"/></marker></defs>
+
+  <text x="20" y="20" font-size="12" font-weight="700" fill="#B01B2E" font-family="system-ui,sans-serif">WRONG — turning across the bike lane</text>
+  <rect x="20" y="30" width="260" height="58" fill="currentColor" opacity=".07"/>
+  <line x1="20" y1="72" x2="280" y2="72" stroke="#8A958D" stroke-width="2" stroke-dasharray="10 8"/>
+  <rect x="20" y="72" width="260" height="16" fill="#1E6B47" opacity=".18"/>
+  <text x="26" y="84" font-size="9.5" fill="currentColor" opacity=".75" font-family="system-ui,sans-serif">bike lane</text>
+  <path d="M40 52 L200 52 Q236 52 244 84" stroke="#B01B2E" stroke-width="2.5" fill="none" marker-end="url(#ag)"/>
+  <circle cx="150" cy="80" r="6" fill="#B01B2E"/>
+  <text x="160" y="105" font-size="10.5" fill="#B01B2E" font-family="system-ui,sans-serif">cuts across a cyclist</text>
+
+  <text x="340" y="20" font-size="12" font-weight="700" fill="#1E6B47" font-family="system-ui,sans-serif">RIGHT — merge in, then turn</text>
+  <rect x="340" y="30" width="260" height="58" fill="currentColor" opacity=".07"/>
+  <line x1="340" y1="72" x2="600" y2="72" stroke="#8A958D" stroke-width="2" stroke-dasharray="10 8"/>
+  <rect x="340" y="72" width="260" height="16" fill="#1E6B47" opacity=".18"/>
+  <text x="346" y="84" font-size="9.5" fill="currentColor" opacity=".75" font-family="system-ui,sans-serif">bike lane</text>
+  <path d="M356 52 L470 52 Q500 52 504 80 L508 84" stroke="#1E6B47" stroke-width="2.5" fill="none" marker-end="url(#ak)"/>
+  <line x1="470" y1="34" x2="470" y2="96" stroke="#1E6B47" stroke-width="1.2" stroke-dasharray="4 4" opacity=".8"/>
+  <text x="474" y="46" font-size="10" fill="#1E6B47" font-family="system-ui,sans-serif">≤ 200 ft</text>
+  <text x="380" y="112" font-size="10.5" fill="#1E6B47" font-family="system-ui,sans-serif">merge into the lane first, then turn from it</text>
+</svg>
+<figcaption>Question 22 on the sample test, and the one that catches nearly everybody: you are
+supposed to <b>enter</b> the bike lane within 200&nbsp;ft of the intersection, not turn across it.</figcaption>
+</figure>
+    </section>
+
+    <section class="block">
+      <h3>Curb colours</h3>
+      <p class="secnote">Blue and white are the pair people swap under pressure.</p>
+      <div class="curbs"><div class="curbrow"><span class="swatch" style="background:#B01B2E"></span><span class="curbname">Red</span><span class="curbrule">No stopping, standing or parking — at all</span></div><div class="curbrow"><span class="swatch" style="background:#2E6DB4"></span><span class="curbname">Blue</span><span class="curbrule">Disabled placard or plate only</span></div><div class="curbrow"><span class="swatch" style="background:#E9EDEA"></span><span class="curbname">White</span><span class="curbrule">Just long enough to load passengers</span></div><div class="curbrow"><span class="swatch" style="background:#2E8B57"></span><span class="curbname">Green</span><span class="curbrule">Limited time — check the sign</span></div><div class="curbrow"><span class="swatch" style="background:#E0A800"></span><span class="curbname">Yellow</span><span class="curbrule">Loading passengers or freight</span></div></div>
+    </section>
+
+    <section class="block">
+      <h3>Flashing lights, decoded</h3>
+      <figure class="wide">
+<svg viewBox="0 0 620 132" role="img" aria-label="Flashing yellow means slow and proceed; flashing red means treat as a stop sign; school bus yellow means prepare to stop; school bus red means stop and stay stopped">
+  <g>
+    <circle cx="70" cy="44" r="24" fill="#E8B903" stroke="#1A1A1A" stroke-width="2"/>
+    <text x="70" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" font-family="system-ui,sans-serif">Flashing yellow</text>
+    <text x="70" y="106" text-anchor="middle" font-size="11" fill="currentColor" opacity=".75" font-family="system-ui,sans-serif">slow, proceed</text>
+    <text x="70" y="120" text-anchor="middle" font-size="11" fill="currentColor" opacity=".75" font-family="system-ui,sans-serif">with caution</text>
+  </g>
+  <g>
+    <circle cx="230" cy="44" r="24" fill="#B01B2E" stroke="#1A1A1A" stroke-width="2"/>
+    <text x="230" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" font-family="system-ui,sans-serif">Flashing red</text>
+    <text x="230" y="106" text-anchor="middle" font-size="11" fill="currentColor" opacity=".75" font-family="system-ui,sans-serif">treat exactly like</text>
+    <text x="230" y="120" text-anchor="middle" font-size="11" fill="currentColor" opacity=".75" font-family="system-ui,sans-serif">a stop sign</text>
+  </g>
+  <line x1="310" y1="16" x2="310" y2="120" stroke="currentColor" stroke-width="1" opacity=".2"/>
+  <g>
+    <rect x="366" y="24" width="68" height="40" rx="5" fill="#E8B903" stroke="#1A1A1A" stroke-width="2"/>
+    <text x="400" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#1A1A1A" font-family="system-ui,sans-serif">BUS</text>
+    <text x="400" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" font-family="system-ui,sans-serif">Bus, yellow</text>
+    <text x="400" y="106" text-anchor="middle" font-size="11" fill="currentColor" opacity=".75" font-family="system-ui,sans-serif">about to stop —</text>
+    <text x="400" y="120" text-anchor="middle" font-size="11" fill="currentColor" opacity=".75" font-family="system-ui,sans-serif">slow and prepare</text>
+  </g>
+  <g>
+    <rect x="526" y="24" width="68" height="40" rx="5" fill="#B01B2E" stroke="#1A1A1A" stroke-width="2"/>
+    <text x="560" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">BUS</text>
+    <text x="560" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" font-family="system-ui,sans-serif">Bus, red</text>
+    <text x="560" y="106" text-anchor="middle" font-size="11" fill="currentColor" opacity=".75" font-family="system-ui,sans-serif">stop and stay</text>
+    <text x="560" y="120" text-anchor="middle" font-size="11" fill="currentColor" opacity=".75" font-family="system-ui,sans-serif">stopped · $1,000</text>
+  </g>
+</svg>
+<figcaption>Yellow always means <i>get ready</i>; red always means <i>stop now</i>. The bus pair is
+the one people invert under time pressure.</figcaption>
+</figure>
+    </section>
+
+    <section class="block">
+      <h3>Parking on a hill</h3>
+      <p class="secnote">Ask which way gravity would take the car, then point the wheels so it ends up
+        off the road rather than into traffic. Parking brake on, and left in park or in gear.</p>
+      <div class="hillgrid"><figure class="hill">
+<svg viewBox="0 0 240 148" role="img" aria-label="Headed downhill: Front wheels into the curb — rolls forward, tire wedges">
+  <defs><marker id="dh5522" viewBox="0 0 10 10" refX="9" refY="5"
+    markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#E0A800"/></marker>
+    <marker id="st5522" viewBox="0 0 10 10" refX="9" refY="5"
+    markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1E6B47"/></marker></defs>
+  <line x1="86" y1="16" x2="30" y2="16" stroke="#E0A800" stroke-width="2.5"
+        marker-end="url(#dh5522)"/>
+  <text x="92" y="20" font-size="11" fill="#E0A800" font-family="system-ui,sans-serif">downhill</text>
+  <rect x="14" y="34" width="212" height="82" fill="currentColor" opacity=".07"/>
+  <line x1="14" y1="116" x2="226" y2="116" stroke="#E9EDEA" stroke-width="4"/><text x="16" y="130" font-size="10" fill="currentColor" opacity=".55" font-family="system-ui,sans-serif">curb</text>
+  <rect x="154" y="63" width="48" height="22" rx="6" fill="#58C4DD" fill-opacity="0.06" stroke="#58C4DD" stroke-width="2" stroke-opacity="0.35"/><rect x="193" y="62" width="14" height="6" rx="2.5" fill="#8A958D" opacity="0.35"/><rect x="193" y="80" width="14" height="6" rx="2.5" fill="#8A958D" opacity="0.35"/><g transform="translate(156,65) rotate(-34)"><rect x="-7" y="-3" width="14" height="6" rx="2.5" fill="#1E6B47" opacity="0.35"/></g><g transform="translate(156,83) rotate(-34)"><rect x="-7" y="-3" width="14" height="6" rx="2.5" fill="#1E6B47" opacity="0.35"/></g>
+  <path d="M178 74 Q130 88 66 100" stroke="#E0A800" stroke-width="2.5" fill="none"
+        stroke-dasharray="7 5"/>
+  <rect x="42" y="89" width="48" height="22" rx="6" fill="#58C4DD" fill-opacity="0.16" stroke="#58C4DD" stroke-width="2" stroke-opacity="1"/><rect x="81" y="88" width="14" height="6" rx="2.5" fill="#8A958D" opacity="1"/><rect x="81" y="106" width="14" height="6" rx="2.5" fill="#8A958D" opacity="1"/><g transform="translate(44,91) rotate(-34)"><rect x="-7" y="-3" width="14" height="6" rx="2.5" fill="#1E6B47" opacity="1"/></g><g transform="translate(44,109) rotate(-34)"><rect x="-7" y="-3" width="14" height="6" rx="2.5" fill="#1E6B47" opacity="1"/></g>
+  <line x1="44" y1="100" x2="19.1" y2="116.8" stroke="#1E6B47" stroke-width="3" marker-end="url(#st5522)"/>
+</svg>
+<figcaption><b>Headed downhill</b><span>Front wheels into the curb — rolls forward, tire wedges</span></figcaption>
+</figure><figure class="hill">
+<svg viewBox="0 0 240 148" role="img" aria-label="Headed uphill: Front wheels away from the curb — rolls back, tire catches">
+  <defs><marker id="dh527" viewBox="0 0 10 10" refX="9" refY="5"
+    markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#E0A800"/></marker>
+    <marker id="st527" viewBox="0 0 10 10" refX="9" refY="5"
+    markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1E6B47"/></marker></defs>
+  <line x1="86" y1="16" x2="30" y2="16" stroke="#E0A800" stroke-width="2.5"
+        marker-end="url(#dh527)"/>
+  <text x="92" y="20" font-size="11" fill="#E0A800" font-family="system-ui,sans-serif">downhill</text>
+  <rect x="14" y="34" width="212" height="82" fill="currentColor" opacity=".07"/>
+  <line x1="14" y1="116" x2="226" y2="116" stroke="#E9EDEA" stroke-width="4"/><text x="16" y="130" font-size="10" fill="currentColor" opacity=".55" font-family="system-ui,sans-serif">curb</text>
+  <rect x="154" y="63" width="48" height="22" rx="6" fill="#58C4DD" fill-opacity="0.06" stroke="#58C4DD" stroke-width="2" stroke-opacity="0.35"/><rect x="149" y="62" width="14" height="6" rx="2.5" fill="#8A958D" opacity="0.35"/><rect x="149" y="80" width="14" height="6" rx="2.5" fill="#8A958D" opacity="0.35"/><g transform="translate(200,65) rotate(-34)"><rect x="-7" y="-3" width="14" height="6" rx="2.5" fill="#1E6B47" opacity="0.35"/></g><g transform="translate(200,83) rotate(-34)"><rect x="-7" y="-3" width="14" height="6" rx="2.5" fill="#1E6B47" opacity="0.35"/></g>
+  <path d="M178 74 Q130 88 66 100" stroke="#E0A800" stroke-width="2.5" fill="none"
+        stroke-dasharray="7 5"/>
+  <rect x="42" y="89" width="48" height="22" rx="6" fill="#58C4DD" fill-opacity="0.16" stroke="#58C4DD" stroke-width="2" stroke-opacity="1"/><rect x="37" y="88" width="14" height="6" rx="2.5" fill="#8A958D" opacity="1"/><rect x="37" y="106" width="14" height="6" rx="2.5" fill="#8A958D" opacity="1"/><g transform="translate(88,91) rotate(-34)"><rect x="-7" y="-3" width="14" height="6" rx="2.5" fill="#1E6B47" opacity="1"/></g><g transform="translate(88,109) rotate(-34)"><rect x="-7" y="-3" width="14" height="6" rx="2.5" fill="#1E6B47" opacity="1"/></g>
+  <line x1="88" y1="100" x2="112.9" y2="83.2" stroke="#1E6B47" stroke-width="3" marker-end="url(#st527)"/>
+</svg>
+<figcaption><b>Headed uphill</b><span>Front wheels away from the curb — rolls back, tire catches</span></figcaption>
+</figure><figure class="hill">
+<svg viewBox="0 0 240 148" role="img" aria-label="No curb, either way: Front wheels toward the edge — rolls off, not into traffic">
+  <defs><marker id="dh402" viewBox="0 0 10 10" refX="9" refY="5"
+    markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#E0A800"/></marker>
+    <marker id="st402" viewBox="0 0 10 10" refX="9" refY="5"
+    markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1E6B47"/></marker></defs>
+  <line x1="86" y1="16" x2="30" y2="16" stroke="#E0A800" stroke-width="2.5"
+        marker-end="url(#dh402)"/>
+  <text x="92" y="20" font-size="11" fill="#E0A800" font-family="system-ui,sans-serif">downhill</text>
+  <rect x="14" y="34" width="212" height="82" fill="currentColor" opacity=".07"/>
+  <line x1="14" y1="116" x2="226" y2="116" stroke="currentColor" stroke-width="2.5" stroke-dasharray="8 6" opacity=".45"/><text x="16" y="130" font-size="10" fill="currentColor" opacity=".55" font-family="system-ui,sans-serif">no curb</text>
+  <rect x="154" y="63" width="48" height="22" rx="6" fill="#58C4DD" fill-opacity="0.06" stroke="#58C4DD" stroke-width="2" stroke-opacity="0.35"/><rect x="193" y="62" width="14" height="6" rx="2.5" fill="#8A958D" opacity="0.35"/><rect x="193" y="80" width="14" height="6" rx="2.5" fill="#8A958D" opacity="0.35"/><g transform="translate(156,65) rotate(-34)"><rect x="-7" y="-3" width="14" height="6" rx="2.5" fill="#1E6B47" opacity="0.35"/></g><g transform="translate(156,83) rotate(-34)"><rect x="-7" y="-3" width="14" height="6" rx="2.5" fill="#1E6B47" opacity="0.35"/></g>
+  <path d="M178 74 Q130 88 66 100" stroke="#1E6B47" stroke-width="2.5" fill="none"
+        stroke-dasharray="7 5"/>
+  <rect x="42" y="89" width="48" height="22" rx="6" fill="#58C4DD" fill-opacity="0.16" stroke="#58C4DD" stroke-width="2" stroke-opacity="1"/><rect x="81" y="88" width="14" height="6" rx="2.5" fill="#8A958D" opacity="1"/><rect x="81" y="106" width="14" height="6" rx="2.5" fill="#8A958D" opacity="1"/><g transform="translate(44,91) rotate(-34)"><rect x="-7" y="-3" width="14" height="6" rx="2.5" fill="#1E6B47" opacity="1"/></g><g transform="translate(44,109) rotate(-34)"><rect x="-7" y="-3" width="14" height="6" rx="2.5" fill="#1E6B47" opacity="1"/></g>
+  <line x1="44" y1="100" x2="19.1" y2="116.8" stroke="#1E6B47" stroke-width="3" marker-end="url(#st402)"/>
+</svg>
+<figcaption><b>No curb, either way</b><span>Front wheels toward the edge — rolls off, not into traffic</span></figcaption>
+</figure></div>
+    </section>
+
+    <section class="block">
+      <h3>Blood alcohol limits</h3>
+      <figure class="wide">
+<svg viewBox="0 0 620 118" role="img" aria-label="Blood alcohol limits: 0.01 under 21 or on probation, 0.04 commercial, 0.08 for 21 and over">
+  <rect x="40" y="52" width="550" height="16" rx="8" fill="currentColor" opacity=".1"/>
+  <rect x="40" y="52" width="80"  height="16" rx="8" fill="#B01B2E" opacity=".85"/>
+  <rect x="120" y="52" width="160" height="16" fill="#E8792B" opacity=".8"/>
+  <rect x="280" y="52" width="310" height="16" rx="0" fill="#E0A800" opacity=".75"/>
+  <line x1="120" y1="46" x2="120" y2="74" stroke="currentColor" stroke-width="1.5"/><line x1="280" y1="46" x2="280" y2="74" stroke="currentColor" stroke-width="1.5"/><line x1="590" y1="46" x2="590" y2="74" stroke="currentColor" stroke-width="1.5"/>
+  <text x="120" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor" font-family="ui-monospace,monospace">0.01%</text>
+  <text x="280" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor" font-family="ui-monospace,monospace">0.04%</text>
+  <text x="590" y="40" text-anchor="end"    font-size="14" font-weight="700" fill="currentColor" font-family="ui-monospace,monospace">0.08%</text>
+  <text x="120" y="92" text-anchor="middle" font-size="11.5" fill="currentColor" font-family="system-ui,sans-serif">under 21 · DUI probation</text>
+  <text x="280" y="92" text-anchor="middle" font-size="11.5" fill="currentColor" font-family="system-ui,sans-serif">commercial licence</text>
+  <text x="590" y="92" text-anchor="end"    font-size="11.5" fill="currentColor" font-family="system-ui,sans-serif">21 and over</text>
+  <text x="40"  y="92" text-anchor="start"  font-size="11.5" fill="currentColor" opacity=".6" font-family="system-ui,sans-serif">0</text>
+</svg>
+<figcaption>Three limits, and the one you'd guess is the loosest of them.</figcaption>
+</figure>
+    </section>
+
+    <section class="block"><h3>The numbers</h3><p class="secnote">Almost every trick question is a number. These are the ones worth memorising cold.</p><div class="ftable"><div class="frow"><div class="fkey">15 mph</div><div class="fval">Blind intersection · alley · uncontrolled railroad crossing (within 100 ft, can’t see 400 ft)</div></div><div class="frow"><div class="fkey">25 mph</div><div class="fval">Business &amp; residential districts · within 500 ft of a school when children are out · near a senior center</div></div><div class="frow"><div class="fkey">500 feet</div><div class="fval">Dim high beams for oncoming traffic · also the school-zone radius</div></div><div class="frow"><div class="fkey">300 feet</div><div class="fval">Dim high beams when following someone</div></div><div class="frow"><div class="fkey">200 feet</div><div class="fval">Merge into a bike lane before a right turn · enter a centre left-turn lane · U-turn visibility minimum</div></div><div class="frow"><div class="fkey">100 feet</div><div class="fval">Signal before a turn · no passing near intersections, bridges, tunnels, crossings</div></div><div class="frow"><div class="fkey">3 seconds</div><div class="fval">Minimum following distance — more for trucks, motorcycles, rain, night</div></div><div class="frow"><div class="fkey">3 feet</div><div class="fval">Minimum passing distance from a cyclist</div></div></div></section><section class="block"><h3>Blood alcohol</h3><p class="secnote">Four thresholds, and only the first is the famous one.</p><div class="ftable"><div class="frow"><div class="fkey">0.08%</div><div class="fval">21 and over</div></div><div class="frow"><div class="fkey">0.04%</div><div class="fval">Commercial licence</div></div><div class="frow"><div class="fkey">0.01%</div><div class="fval">Under 21 — and at any age on DUI probation</div></div><div class="frow"><div class="fkey">Trunk only</div><div class="fval">An opened container must be in the trunk. Glove box and under-seat are illegal.</div></div></div></section><section class="block"><h3>Curb colours</h3><p class="secnote">Five colours. Blue and white are the pair people mix up.</p><div class="ftable"><div class="frow"><div class="fkey">Red</div><div class="fval">No stopping, standing, or parking at all</div></div><div class="frow"><div class="fkey">Blue</div><div class="fval">Disabled placard or plate only</div></div><div class="frow"><div class="fkey">White</div><div class="fval">Long enough to pick up or drop off passengers</div></div><div class="frow"><div class="fkey">Green</div><div class="fval">Limited time — check the sign or the curb</div></div><div class="frow"><div class="fkey">Yellow</div><div class="fval">Load and unload passengers or freight, within posted time</div></div></div></section><section class="block"><h3>Paperwork deadlines</h3><p class="secnote">You are personally living three of these right now.</p><div class="ftable"><div class="frow"><div class="fkey">5 days</div><div class="fval">Notify DMV when you <b>sell</b> or transfer a vehicle</div></div><div class="frow"><div class="fkey">10 days</div><div class="fval">Transfer ownership when you <b>buy</b> · file an SR-1 after a reportable collision · report an address change</div></div><div class="frow"><div class="fkey">20 days</div><div class="fval">Register an out-of-state vehicle after becoming a resident</div></div><div class="frow"><div class="fkey">SR-1 triggers</div><div class="fval">Damage over <b>$1,000</b> <i>or</i> any injury or death — regardless of fault, even on private property</div></div></div></section><section class="block"><h3>Turns and lanes</h3><p class="secnote">Where California differs most from what you’re used to.</p><div class="ftable"><div class="frow"><div class="fkey">Right turn with a bike lane</div><div class="fval">Merge <i>into</i> the bike lane within 200 ft, then turn from it. Don’t turn across it.</div></div><div class="frow"><div class="fkey">Right turn finish</div><div class="fval">End in the lane closest to the right edge — never swing wide</div></div><div class="frow"><div class="fkey">One-way to one-way left</div><div class="fval">Start in the far-left lane, finish in the leftmost lane</div></div><div class="frow"><div class="fkey">Double double-yellow</div><div class="fval">Two sets 2 ft or more apart is a <b>barrier</b> — never cross</div></div><div class="frow"><div class="fkey">Crosshatched area</div><div class="fval">Never park there. It’s a buffer zone.</div></div><div class="frow"><div class="fkey">Blocked intersection</div><div class="fval">Don’t enter on green unless you can clear it completely</div></div></div></section><section class="block"><h3>Signals and lights</h3><div class="ftable"><div class="frow"><div class="fkey">Flashing yellow</div><div class="fval">Slow down, proceed with caution — no stop needed</div></div><div class="frow"><div class="fkey">Flashing red</div><div class="fval">Treat exactly like a stop sign</div></div><div class="frow"><div class="fkey">School bus yellow</div><div class="fval">Preparing to stop — slow down and get ready</div></div><div class="frow"><div class="fkey">School bus red</div><div class="fval">Stop and stay stopped. Fine up to $1,000.</div></div><div class="frow"><div class="fkey">Fog, dust, smoke</div><div class="fval">Low-beam headlights. High beams reflect back at you.</div></div><div class="frow"><div class="fkey">Crossing guard</div><div class="fval">Obey at all times, full stop</div></div></div></section><section class="block"><h3>Right of way</h3><p class="secnote">When in doubt, the answer is yield.</p><div class="ftable"><div class="frow"><div class="fkey">Pedestrians</div><div class="fval">Yield until they have safely finished crossing — including when Don’t Walk is flashing</div></div><div class="frow"><div class="fkey">Wheelchairs</div><div class="fval">A wheelchair user is a pedestrian</div></div><div class="frow"><div class="fkey">Turning left</div><div class="fval">Yield to any oncoming vehicle close enough to be dangerous</div></div><div class="frow"><div class="fkey">Narrow steep road</div><div class="fval">The vehicle facing <b>uphill</b> has right-of-way; downhill backs up</div></div><div class="frow"><div class="fkey">Parking on a hill</div><div class="fval">Downhill → wheels toward the curb. Uphill → wheels away, roll back to touch. No curb → wheels right.</div></div></div></section><section class="block"><h3>Lanes and passing</h3><p class="secnote">The single biggest source of missed questions.</p><div class="ftable"><div class="frow"><div class="fkey">Turnouts</div><div class="fval">You <b>must</b> pull into a turnout on a two-lane road when 5+ vehicles are following and passing is unsafe</div></div><div class="frow"><div class="fkey">Centre left-turn lane</div><div class="fval">For turning or U-turns only. You may drive in it a maximum of <b>200 feet</b>.</div></div><div class="frow"><div class="fkey">Passing on the right</div><div class="fval">Legal only on a road with 2+ lanes your direction, when the car ahead is turning left, or on a one-way</div></div><div class="frow"><div class="fkey">Never pass</div><div class="fval">Within 100 ft of an intersection, bridge, tunnel or railroad crossing — or by leaving the paved road</div></div><div class="frow"><div class="fkey">HOV / carpool</div><div class="fval">Diamond symbol on the pavement. Enter and exit only at designated openings, never across double solid lines.</div></div><div class="frow"><div class="fkey">Clean Air decals</div><div class="fval">The CAV decal programme ended <b>30 Sept 2025</b> — no more solo HOV access</div></div></div></section><section class="block"><h3>Freeways</h3><div class="ftable"><div class="frow"><div class="fkey">Merging</div><div class="fval">Use the acceleration lane to reach traffic speed <i>before</i> you merge</div></div><div class="frow"><div class="fkey">Left lane</div><div class="fval">For passing and faster traffic, not cruising</div></div><div class="frow"><div class="fkey">Lane ending</div><div class="fval">Large broken lines mean exit or merge soon</div></div><div class="frow"><div class="fkey">Stalled on a freeway</div><div class="fval">Stay belted inside unless the shoulder is unsafe. CHP's Freeway Service Patrol helps free during commutes.</div></div></div></section><section class="block"><h3>Weather and visibility</h3><div class="ftable"><div class="frow"><div class="fkey">Tule fog</div><div class="fval">Low beams, slow right down. If you can't see, pull <i>completely</i> off the road.</div></div><div class="frow"><div class="fkey">High beams in fog</div><div class="fval">Wrong — they reflect back and blind you</div></div><div class="frow"><div class="fkey">First rain after dry</div><div class="fval">Slickest in the first several minutes as oil lifts</div></div><div class="frow"><div class="fkey">Heavy rain</div><div class="fval">Follow the tire tracks of the vehicle ahead</div></div><div class="frow"><div class="fkey">Skidding</div><div class="fval">Ease off the accelerator, steer where you want to go, don't slam the brakes</div></div></div></section><section class="block"><h3>Penalties worth knowing</h3><p class="secnote">The handbook and the test both like these.</p><div class="ftable"><div class="frow"><div class="fkey">Under 21</div><div class="fval">Zero tolerance — 0.01% BAC. Stricter than most states.</div></div><div class="frow"><div class="fkey">Refusing a chemical test</div><div class="fval">Automatic <b>1-year</b> licence suspension</div></div><div class="frow"><div class="fkey">Hit-and-run with injury</div><div class="fval">Felony. DMV revokes your driving privilege on conviction.</div></div><div class="frow"><div class="fkey">Fleeing police, serious injury</div><div class="fval">Up to <b>7 years</b> in state prison</div></div><div class="frow"><div class="fkey">Passing a stopped school bus</div><div class="fval">Fine up to <b>$1,000</b> and a 1-year suspension</div></div><div class="frow"><div class="fkey">Work zone violations</div><div class="fval">Fines can be $1,000+; assaulting a highway worker up to $2,000 and a year in jail</div></div></div></section>
+  </div>
+
+  <div class="panel" id="signs" hidden>
+    <div class="callout">
+      <h4>Shape tells you the meaning before you can read the words</h4>
+      <p>Warning signs are a top-five failure category, and they're pure memorisation — the fastest
+        points available tonight.</p>
+    </div>
+    <section class="block"><h3>Signs by shape and colour</h3>
+      <p class="secnote">Shape alone identifies most of these — you can answer before reading a word.</p>
+      <div class="signgrid"><figure class="sgn">
+  <svg viewBox="0 0 100 100" role="img" aria-label="Octagon: Stop — the only 8-sided sign">
+    <polygon points="30,8 70,8 92,30 92,70 70,92 30,92 8,70 8,30" fill="#B01B2E" stroke="#1A1A1A" stroke-width="2.5"/><text x="50" y="57" text-anchor="middle" font-size="21" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">STOP</text>
+    
+  </svg>
+  <figcaption><b>Octagon</b><span>Stop — the only 8-sided sign</span></figcaption>
+</figure><figure class="sgn">
+  <svg viewBox="0 0 100 100" role="img" aria-label="Triangle: Yield">
+    <polygon points="8,16 92,16 50,90" fill="#fff" stroke="#B01B2E" stroke-width="9"/><text x="50" y="47" text-anchor="middle" font-size="15" font-weight="700" fill="#B01B2E" font-family="system-ui,sans-serif">YIELD</text>
+    
+  </svg>
+  <figcaption><b>Triangle</b><span>Yield</span></figcaption>
+</figure><figure class="sgn">
+  <svg viewBox="0 0 100 100" role="img" aria-label="Yellow diamond: Warning — hazard ahead">
+    <polygon points="50,6 94,50 50,94 6,50" fill="#E8B903" stroke="#1A1A1A" stroke-width="2.5"/>
+    
+  </svg>
+  <figcaption><b>Yellow diamond</b><span>Warning — hazard ahead</span></figcaption>
+</figure><figure class="sgn">
+  <svg viewBox="0 0 100 100" role="img" aria-label="Orange diamond: Construction — fines double">
+    <polygon points="50,6 94,50 50,94 6,50" fill="#E8792B" stroke="#1A1A1A" stroke-width="2.5"/>
+    
+  </svg>
+  <figcaption><b>Orange diamond</b><span>Construction — fines double</span></figcaption>
+</figure><figure class="sgn">
+  <svg viewBox="0 0 100 100" role="img" aria-label="Five-sided: School zone">
+    <polygon points="50,6 94,40 77,92 23,92 6,40" fill="#BFDF3B" stroke="#1A1A1A" stroke-width="2.5"/>
+    
+  </svg>
+  <figcaption><b>Five-sided</b><span>School zone</span></figcaption>
+</figure><figure class="sgn">
+  <svg viewBox="0 0 100 100" role="img" aria-label="Circle + X: Railroad crossing">
+    <circle cx="50" cy="50" r="43" fill="#E8B903" stroke="#1A1A1A" stroke-width="2.5"/><path d="M26 26 L74 74 M74 26 L26 74" stroke="#1A1A1A" stroke-width="6" fill="none"/>
+    
+  </svg>
+  <figcaption><b>Circle + X</b><span>Railroad crossing</span></figcaption>
+</figure><figure class="sgn">
+  <svg viewBox="0 0 100 100" role="img" aria-label="Pennant (left): No Passing Zone">
+    <polygon points="8,14 94,50 8,86" fill="#E8B903" stroke="#1A1A1A" stroke-width="2.5"/>
+    
+  </svg>
+  <figcaption><b>Pennant (left)</b><span>No Passing Zone</span></figcaption>
+</figure><figure class="sgn">
+  <svg viewBox="0 0 100 100" role="img" aria-label="White rectangle: Regulatory rule you must obey">
+    <rect x="16" y="20" width="68" height="60" rx="2" fill="#fff" stroke="#1A1A1A" stroke-width="3"/>
+    
+  </svg>
+  <figcaption><b>White rectangle</b><span>Regulatory rule you must obey</span></figcaption>
+</figure><figure class="sgn">
+  <svg viewBox="0 0 100 100" role="img" aria-label="Red circle + slash: This action is prohibited">
+    <circle cx="50" cy="50" r="42" fill="#fff" stroke="#B01B2E" stroke-width="9"/><line x1="22" y1="78" x2="78" y2="22" stroke="#B01B2E" stroke-width="9"/>
+    
+  </svg>
+  <figcaption><b>Red circle + slash</b><span>This action is prohibited</span></figcaption>
+</figure></div></section>
+    <section class="block"><h3>Lane markings</h3>
+      <p class="secnote">Yellow separates opposing directions, white separates same-direction lanes.
+        Solid means don't, broken means may.</p>
+      <div class="lanegrid"><figure class="lane">
+  <svg viewBox="0 0 220 44" role="img" aria-label="Single solid yellow: Centre of a two-way road — don't pass">
+    <rect x="0" y="0" width="220" height="44" rx="3" fill="currentColor" opacity=".055"/>
+    <line x1="8" y1="22" x2="212" y2="22" stroke="#E0A800" stroke-width="3"/>
+  </svg>
+  <figcaption><b>Single solid yellow</b><span>Centre of a two-way road — don't pass</span></figcaption>
+</figure><figure class="lane">
+  <svg viewBox="0 0 220 44" role="img" aria-label="Double solid yellow: Never pass. Turns into a driveway only.">
+    <rect x="0" y="0" width="220" height="44" rx="3" fill="currentColor" opacity=".055"/>
+    <line x1="8" y1="18" x2="212" y2="18" stroke="#E0A800" stroke-width="3"/><line x1="8" y1="26" x2="212" y2="26" stroke="#E0A800" stroke-width="3"/>
+  </svg>
+  <figcaption><b>Double solid yellow</b><span>Never pass. Turns into a driveway only.</span></figcaption>
+</figure><figure class="lane">
+  <svg viewBox="0 0 220 44" role="img" aria-label="Two sets, 2 ft apart: A barrier — no crossing, no left turn, no U-turn">
+    <rect x="0" y="0" width="220" height="44" rx="3" fill="currentColor" opacity=".055"/>
+    <line x1="8" y1="12" x2="212" y2="12" stroke="#E0A800" stroke-width="3"/><line x1="8" y1="17" x2="212" y2="17" stroke="#E0A800" stroke-width="3"/><line x1="8" y1="27" x2="212" y2="27" stroke="#E0A800" stroke-width="3"/><line x1="8" y1="32" x2="212" y2="32" stroke="#E0A800" stroke-width="3"/>
+  </svg>
+  <figcaption><b>Two sets, 2 ft apart</b><span>A barrier — no crossing, no left turn, no U-turn</span></figcaption>
+</figure><figure class="lane">
+  <svg viewBox="0 0 220 44" role="img" aria-label="Broken yellow: You may pass when it's on your side and safe">
+    <rect x="0" y="0" width="220" height="44" rx="3" fill="currentColor" opacity=".055"/>
+    <line x1="8" y1="22" x2="212" y2="22" stroke="#E0A800" stroke-width="3" stroke-dasharray="16 12"/>
+  </svg>
+  <figcaption><b>Broken yellow</b><span>You may pass when it's on your side and safe</span></figcaption>
+</figure><figure class="lane">
+  <svg viewBox="0 0 220 44" role="img" aria-label="Single solid white: Same direction — discourages lane changes">
+    <rect x="0" y="0" width="220" height="44" rx="3" fill="currentColor" opacity=".055"/>
+    <line x1="8" y1="22" x2="212" y2="22" stroke="#8A958D" stroke-width="3"/>
+  </svg>
+  <figcaption><b>Single solid white</b><span>Same direction — discourages lane changes</span></figcaption>
+</figure><figure class="lane">
+  <svg viewBox="0 0 220 44" role="img" aria-label="Double solid white: HOV or ramp barrier — never cross">
+    <rect x="0" y="0" width="220" height="44" rx="3" fill="currentColor" opacity=".055"/>
+    <line x1="8" y1="18" x2="212" y2="18" stroke="#8A958D" stroke-width="3"/><line x1="8" y1="26" x2="212" y2="26" stroke="#8A958D" stroke-width="3"/>
+  </svg>
+  <figcaption><b>Double solid white</b><span>HOV or ramp barrier — never cross</span></figcaption>
+</figure><figure class="lane">
+  <svg viewBox="0 0 220 44" role="img" aria-label="Broken white: Normal lane divider — changing is fine">
+    <rect x="0" y="0" width="220" height="44" rx="3" fill="currentColor" opacity=".055"/>
+    <line x1="8" y1="22" x2="212" y2="22" stroke="#8A958D" stroke-width="3" stroke-dasharray="16 12"/>
+  </svg>
+  <figcaption><b>Broken white</b><span>Normal lane divider — changing is fine</span></figcaption>
+</figure><figure class="lane">
+  <svg viewBox="0 0 220 44" role="img" aria-label="Large broken lines: Lane is ending or exiting — merge soon">
+    <rect x="0" y="0" width="220" height="44" rx="3" fill="currentColor" opacity=".055"/>
+    <line x1="8" y1="22" x2="212" y2="22" stroke="#8A958D" stroke-width="5" stroke-dasharray="26 14"/>
+  </svg>
+  <figcaption><b>Large broken lines</b><span>Lane is ending or exiting — merge soon</span></figcaption>
+</figure></div></section>
+  </div>
+
+  <div class="panel" id="quiz" hidden>
+    <div class="callout">
+      <h4>Tap a question to reveal the answer</h4>
+      <p>The DMV’s sample tests never show you the correct answers — they only score a submission. These
+        are worked out against the handbook, with the reasoning underneath each one.</p>
+    </div>
+    <ul class="qlist">
+      <li class="qcard" data-idx="0">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">1</span>
+          <span class="qtext">When is it legal to drive off the road to pass another vehicle?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt"><span class="mk"></span><span>If the vehicle ahead is turning left.</span></li><li class="opt correct"><span class="mk">✓</span><span>It is not legal under any conditions.</span></li><li class="opt"><span class="mk"></span><span>If there are two or more one-way lanes.</span></li></ul>
+          <p class="exp">“Never drive off the paved or main-traveled part of the road to pass.” There is no exception — not for a left-turning car, not for extra lanes.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="1">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">2</span>
+          <span class="qtext">When a railroad crossing is not controlled, what is the speed limit when you are within 100 feet and cannot see for 400 feet in both directions?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>15 mph.</span></li><li class="opt"><span class="mk"></span><span>10 mph.</span></li><li class="opt"><span class="mk"></span><span>25 mph.</span></li></ul>
+          <p class="exp">Uncontrolled crossing, within 100 ft, can’t see 400 ft each way → <b>15 mph</b>. Same number as a blind intersection.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="2">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">3</span>
+          <span class="qtext">Which of the following is the proper procedure for parallel parking?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt"><span class="mk"></span><span>Drive forward into the space without stopping.</span></li><li class="opt"><span class="mk"></span><span>Stop next to the vehicle behind the open space, and then drive forward into the space.</span></li><li class="opt correct"><span class="mk">✓</span><span>Stop next to the vehicle in front of the open space, and then back into the space.</span></li></ul>
+          <p class="exp">Pull up <i>alongside the car in front of the space</i>, then reverse in. Look for a gap at least three feet longer than your car.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="3">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">4</span>
+          <span class="qtext">What speed should you be driving when entering onto a highway?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>At or near the speed of traffic.</span></li><li class="opt"><span class="mk"></span><span>Faster than the speed of traffic.</span></li><li class="opt"><span class="mk"></span><span>Slower than the speed of traffic.</span></li></ul>
+          <p class="exp">Merge <b>at or near the speed of traffic</b>. Entering slower is what causes merge collisions.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="4">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">5</span>
+          <span class="qtext">How many feet away should you switch from high beam to low beam headlights when approaching a vehicle coming towards you?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt"><span class="mk"></span><span>900 feet.</span></li><li class="opt"><span class="mk"></span><span>700 feet.</span></li><li class="opt correct"><span class="mk">✓</span><span>500 feet.</span></li></ul>
+          <p class="exp">Dim to low beam <b>500 ft</b> before an oncoming vehicle — and 300 ft when following someone.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="5">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">6</span>
+          <span class="qtext">Who can legally park next to curb painted blue?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt"><span class="mk"></span><span>Someone who is either picking up or dropping off passengers at this location.</span></li><li class="opt correct"><span class="mk">✓</span><span>A person who is disabled and has a special placard or vehicle license plate for disabled persons.</span></li><li class="opt"><span class="mk"></span><span>A person who will only be parked at the curb for less than 15 minutes.</span></li></ul>
+          <p class="exp">Blue = disabled parking only, with a placard or disabled plate. White is the one for loading passengers.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="6">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">7</span>
+          <span class="qtext">What should you do when there is a school bus ahead that starts flashing yellow warning lights?<span class="trapflag">trap</span></span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>Slow down and prepare to stop.</span></li><li class="opt"><span class="mk"></span><span>Stop immediately and remain stopped.</span></li><li class="opt"><span class="mk"></span><span>Cautiously pass the school bus on the left.</span></li></ul>
+          <p class="exp"><b>Yellow flashing</b> = the bus is <i>about to</i> stop → slow down and prepare to stop. Red flashing is when you must stop and stay stopped.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="7">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">8</span>
+          <span class="qtext">Which of the following is a requirement of California’s Basic Speed Law?<span class="trapflag">trap</span></span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt"><span class="mk"></span><span>Always drive the speed limit, regardless of conditions.</span></li><li class="opt"><span class="mk"></span><span>Match your speed to that of your surrounding traffic.</span></li><li class="opt correct"><span class="mk">✓</span><span>Never drive faster than is safe for current conditions.</span></li></ul>
+          <p class="exp">The Basic Speed Law: <b>never drive faster than is safe for current conditions</b>, whatever the sign says.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="8">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">9</span>
+          <span class="qtext">You must notify the DMV with 5 days, if you:</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt"><span class="mk"></span><span>Paint your vehicle a different color.</span></li><li class="opt correct"><span class="mk">✓</span><span>Sell or transfer ownership of your vehicle.</span></li><li class="opt"><span class="mk"></span><span>Receive a traffic violation.</span></li></ul>
+          <p class="exp">Selling or transferring a vehicle → notify DMV within <b>5 days</b> (Notice of Transfer and Release of Liability). Buying → you get 10 days.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="9">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">10</span>
+          <span class="qtext">Which of the following is an example of a safe driving practice?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt"><span class="mk"></span><span>Staring only at the middle of the road.</span></li><li class="opt correct"><span class="mk">✓</span><span>Always keep your eyes moving to scan the surroundings.</span></li><li class="opt"><span class="mk"></span><span>Using your high-beam headlights in the fog</span></li></ul>
+          <p class="exp">Keep your eyes moving and scan. Staring at one point and high beams in fog are both wrong — fog reflects high beams back at you.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="10">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">11</span>
+          <span class="qtext">What should you do when reaching an intersection where a person operating a motorized wheelchair has entered the crosswalk?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>Remain stopped behind the crosswalk line until the motorized wheelchair has safely finished crossing.</span></li><li class="opt"><span class="mk"></span><span>Remain stopped behind the nearest crosswalk line until the motorized wheelchair is beyond the range of your vehicle.</span></li><li class="opt"><span class="mk"></span><span>Assume right-of-way if the motorized wheelchair stops in the crosswalk.</span></li></ul>
+          <p class="exp">A wheelchair user is a <b>pedestrian</b>. Stay stopped behind the line until they have <i>safely finished crossing</i>.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="11">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">12</span>
+          <span class="qtext">Which of the following is true about large trucks?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt"><span class="mk"></span><span>They are made of many trailers, which make them more maneuverable than passenger vehicles.</span></li><li class="opt correct"><span class="mk">✓</span><span>They have large blind spots, which makes it difficult for the truck driver to see other vehicles.</span></li><li class="opt"><span class="mk"></span><span>They have large and powerful emergency brakes, which gives them the capability to stop quickly.</span></li></ul>
+          <p class="exp">Trucks have huge blind spots and need <i>more</i> distance to stop, not less. If you can’t see the driver’s mirrors, they can’t see you.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="12">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">13</span>
+          <span class="qtext">What is one of the most common causes of traffic collisions?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt"><span class="mk"></span><span>Paying attention to your surroundings.</span></li><li class="opt"><span class="mk"></span><span>Better traffic flow.</span></li><li class="opt correct"><span class="mk">✓</span><span>Driver distractions.</span></li></ul>
+          <p class="exp"><b>Driver distraction</b> is among the most common causes of collisions.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="13">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">14</span>
+          <span class="qtext">Any driver who willfully flees or attempts to evade law enforcement, during which a person is seriously injured, is subject to:</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>Imprisonment in a state prison for up to seven years.</span></li><li class="opt"><span class="mk"></span><span>A fine of less than $1,000.</span></li><li class="opt"><span class="mk"></span><span>Attending an anger-management class.</span></li></ul>
+          <p class="exp">Fleeing law enforcement causing serious injury → up to <b>seven years</b> in state prison.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="14">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">15</span>
+          <span class="qtext">What should a driver do who is stopped at an intersection and wants to make a left turn?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt"><span class="mk"></span><span>Turn immediately if there are no pedestrians.</span></li><li class="opt"><span class="mk"></span><span>Take the right-of-way turn before oncoming traffic.</span></li><li class="opt correct"><span class="mk">✓</span><span>Give the right-of-way to any approaching vehicle that is close enough to be dangerous.</span></li></ul>
+          <p class="exp">Turning left, you yield to <b>any approaching vehicle close enough to be dangerous</b>. Oncoming traffic has the right-of-way.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="15">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">16</span>
+          <span class="qtext">In addition to setting your parking brake, what should you do when parking on a hill?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt"><span class="mk"></span><span>Make sure the front vehicle wheels are parallel to the road.</span></li><li class="opt"><span class="mk"></span><span>Make sure your vehicle is left in the “neutral” position.</span></li><li class="opt correct"><span class="mk">✓</span><span>Make sure your vehicle is in the “park” position or in gear.</span></li></ul>
+          <p class="exp">Parking brake <i>plus</i> leave it in <b>park</b> (or in gear for a manual). Neutral will roll.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="16">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">17</span>
+          <span class="qtext">You are under 18 years of age and have had your license for eight months. You may drive:<span class="trapflag">trap</span></span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt"><span class="mk"></span><span>At any time.</span></li><li class="opt correct"><span class="mk">✓</span><span>Between 5 a.m. and 11 p.m.</span></li><li class="opt"><span class="mk"></span><span>Between 7 a.m. and 8 p.m.</span></li></ul>
+          <p class="exp">Provisional restrictions run 12 months. At 8 months you may drive only <b>5 a.m.–11 p.m.</b> without a licensed adult.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="17">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">18</span>
+          <span class="qtext">Where should you begin a left turn from a one-way street onto a one-way street?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt"><span class="mk"></span><span>The lane closest to the center of the street.</span></li><li class="opt correct"><span class="mk">✓</span><span>The far-left lane.</span></li><li class="opt"><span class="mk"></span><span>You can turn from any lane.</span></li></ul>
+          <p class="exp">One-way onto one-way: start from the <b>far-left lane</b> and finish in the leftmost lane going your way.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="18">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">19</span>
+          <span class="qtext">You are required to notify DMV by filing a Report of Traffic Accident Occuring in California (SR-1) form if:</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt"><span class="mk"></span><span>You allowed a licensed driver from another state to drive your vehicle.</span></li><li class="opt correct"><span class="mk">✓</span><span>You were involved in a collision with more than $1,000 in damages.</span></li><li class="opt"><span class="mk"></span><span>You failed to pay your registration fees.</span></li></ul>
+          <p class="exp">File an SR-1 within <b>10 days</b> if damage exceeds <b>$1,000</b> <i>or</i> anyone was injured or killed — regardless of fault, even on private property.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="19">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">20</span>
+          <span class="qtext">At what point during a rainfall are roads slippery on a hot day?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt"><span class="mk"></span><span>Immediately after it has stopped raining.</span></li><li class="opt correct"><span class="mk">✓</span><span>For the first several minutes.</span></li><li class="opt"><span class="mk"></span><span>When it has been raining for a few hours.</span></li></ul>
+          <p class="exp">Oil and dust lift off hot pavement in the <b>first several minutes</b>, making it slickest right at the start of rain.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="20">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">21</span>
+          <span class="qtext">What color curb does not allow vehicles to stop or park?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt"><span class="mk"></span><span>Yellow.</span></li><li class="opt correct"><span class="mk">✓</span><span>Red.</span></li><li class="opt"><span class="mk"></span><span>White.</span></li></ul>
+          <p class="exp"><b>Red</b> = no stopping, standing, or parking at all (buses excepted in marked bus zones).</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="21">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">22</span>
+          <span class="qtext">What is indicated by two sets of double yellow lines spaced 2 feet or more apart?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt"><span class="mk"></span><span>Lanes of traffic moving in the same direction.</span></li><li class="opt correct"><span class="mk">✓</span><span>Barrier.</span></li><li class="opt"><span class="mk"></span><span>Carpool/High-Occupancy (HOV) lane.</span></li></ul>
+          <p class="exp">Two sets of double yellow 2 ft or more apart is a <b>barrier</b>. Don’t cross it, don’t drive on it, don’t turn across it.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="22">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">23</span>
+          <span class="qtext">What should you do to make a right turn at an upcoming intersection?<span class="trapflag">trap</span></span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>Merge into the bicycle lane before making the turn.</span></li><li class="opt"><span class="mk"></span><span>Wait until the bicycle lane ends, then make the turn.</span></li><li class="opt"><span class="mk"></span><span>Make the turn from your current lane and do not enter the bicycle lane.</span></li></ul>
+          <p class="exp">Counterintuitive but correct: you <b>merge into the bike lane</b> within 200 ft of the intersection, then turn from it. Turning across an occupied bike lane is what kills cyclists.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="23">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">24</span>
+          <span class="qtext">A highway has a posted speed limit of 65 mph. What does this mean?<span class="trapflag">trap</span></span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt"><span class="mk"></span><span>You must always drive 65 mph on that highway.</span></li><li class="opt"><span class="mk"></span><span>You may drive faster only if there are no other vehicles.</span></li><li class="opt correct"><span class="mk">✓</span><span>You must drive 65 mph only if driving conditions are ideal.</span></li></ul>
+          <p class="exp">A posted limit is the maximum <b>under ideal conditions</b> — the Basic Speed Law still governs.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="24">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">25</span>
+          <span class="qtext">When is parking in a crosshatched (diagonal lines) area allowed?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>It is never allowed to park in a crosshatched (diagonal lines) area.</span></li><li class="opt"><span class="mk"></span><span>If the area is at least twenty feet away from a railroad track.</span></li><li class="opt"><span class="mk"></span><span>If the area is labeled as a bicycle lane, unless otherwise posted.</span></li></ul>
+          <p class="exp">Crosshatched diagonal areas are <b>never</b> parking. They’re buffer zones.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="25">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">26</span>
+          <span class="qtext">What should you do if your cell phone rings and you do not have a hands-free device?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt"><span class="mk"></span><span>Answer the call and keep the conversation short.</span></li><li class="opt correct"><span class="mk">✓</span><span>Do not answer the phone and let it go to voice mail.</span></li><li class="opt"><span class="mk"></span><span>Answer the call if you are stopped at a red light.</span></li></ul>
+          <p class="exp">No hands-free device → <b>let it go to voicemail</b>. Being stopped at a red light doesn’t make it legal.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="26">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">27</span>
+          <span class="qtext">If a traffic signal is green, but traffic is blocking the intersection, what should you do?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt"><span class="mk"></span><span>Partially enter the intersection, as allowed by traffic.</span></li><li class="opt correct"><span class="mk">✓</span><span>Wait and do not enter the intersection until your vehicle can get completely across.</span></li><li class="opt"><span class="mk"></span><span>Drive around the traffic on the shoulder to help ease the congestion.</span></li></ul>
+          <p class="exp">Never block an intersection. <b>Wait until you can clear it completely</b>, even on green.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="27">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">28</span>
+          <span class="qtext">In which lane should you end your turn when making a right turn?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt"><span class="mk"></span><span>Any lane free of traffic.</span></li><li class="opt"><span class="mk"></span><span>The lane closest to the left edge of the road.</span></li><li class="opt correct"><span class="mk">✓</span><span>The lane closest to the right edge of the road.</span></li></ul>
+          <p class="exp">End a right turn in the <b>lane closest to the right edge</b>. Don’t swing wide into another lane.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="28">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">29</span>
+          <span class="qtext">When is it required for you to obey directions from a crossing guard?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>At all times.</span></li><li class="opt"><span class="mk"></span><span>During school hours only.</span></li><li class="opt"><span class="mk"></span><span>Only when children are present in front of a school.</span></li></ul>
+          <p class="exp">Obey a crossing guard <b>at all times</b> — not just school hours, not just when children are visible.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="29">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">30</span>
+          <span class="qtext">Which of the following is illegal while driving?<span class="trapflag">trap</span></span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>Wearing a headset or ear plugs that covers both ears.</span></li><li class="opt"><span class="mk"></span><span>Wearing a headset or ear plugs that covers one ear.</span></li><li class="opt"><span class="mk"></span><span>Using cruise control on residential streets.</span></li></ul>
+          <p class="exp">Headsets or earplugs covering <b>both ears</b> are illegal while driving. One ear is allowed.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="30">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">31</span>
+          <span class="qtext">What should you do when traffic is slow and heavy, and you must cross railroad tracks before reaching the upcoming intersection?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt"><span class="mk"></span><span>Begin crossing when the vehicle in front of you is crossing the tracks.</span></li><li class="opt"><span class="mk"></span><span>Wait on the tracks until the stoplight at the intersection turns green.</span></li><li class="opt correct"><span class="mk">✓</span><span>Wait until you can completely cross the tracks before proceeding.</span></li></ul>
+          <p class="exp">Never stop on tracks. <b>Wait until you can cross completely</b> before you start.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="31">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">32</span>
+          <span class="qtext">Which of the following should you do if you are being followed by a tailgater?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>Change lanes and allow the tailgater to pass.</span></li><li class="opt"><span class="mk"></span><span>Tap the brakes to signal you are moving at a slower pace.</span></li><li class="opt"><span class="mk"></span><span>Increase your speed to match the speed of the vehicle.</span></li></ul>
+          <p class="exp"><b>Change lanes and let them pass.</b> Never brake-check a tailgater.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="32">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">33</span>
+          <span class="qtext">When you are driving the speed limit, you can be given a speeding ticket:<span class="trapflag">trap</span></span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>If road or weather conditions require a slower speed.</span></li><li class="opt"><span class="mk"></span><span>Under no circumstances because it is always legal.</span></li><li class="opt"><span class="mk"></span><span>Only if you are approaching a sharp curve in the road.</span></li></ul>
+          <p class="exp">Yes — you can be ticketed at the posted limit <b>if conditions require slower</b>. Basic Speed Law again.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="33">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">34</span>
+          <span class="qtext">Which lights should be used if a driver is having trouble seeing other vehicles because of dust or smoke blowing across the roadway?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt"><span class="mk"></span><span>Parking lights.</span></li><li class="opt"><span class="mk"></span><span>Emergency lights.</span></li><li class="opt correct"><span class="mk">✓</span><span>Headlights.</span></li></ul>
+          <p class="exp">Dust or smoke → <b>headlights</b>. Parking lights are not for driving; hazards suggest you’re stopped.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="34">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">35</span>
+          <span class="qtext">What does a flashing yellow traffic signal light direct a driver to do?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt"><span class="mk"></span><span>Stop and proceed when the traffic allows you to proceed safely.</span></li><li class="opt correct"><span class="mk">✓</span><span>Slow down and proceed with caution.</span></li><li class="opt"><span class="mk"></span><span>Stop and wait for a flashing green signal.</span></li></ul>
+          <p class="exp">Flashing yellow = <b>slow down, proceed with caution</b>. No stop required. (Flashing red = treat as a stop sign.)</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="35">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">36</span>
+          <span class="qtext">What should you do if a pedestrian is still in the crosswalk after the “DON”T WALK” sign begins to flash and your light has turned green?<span class="trapflag">trap</span></span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>Wait until the pedestrian is out of your path before proceeding.</span></li><li class="opt"><span class="mk"></span><span>Wait until the pedestrian signals that it is okay for you to proceed.</span></li><li class="opt"><span class="mk"></span><span>Wait until the pedestrian has crossed the street completely before proceeding.</span></li></ul>
+          <p class="exp">Drivers must yield even when Don’t Walk is flashing. Wait until the pedestrian is <b>out of your path</b>.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="36">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">37</span>
+          <span class="qtext">When is it legal for a person to drive with an alcoholic beverage container that has been opened?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt"><span class="mk"></span><span>If the container is under the front seat.</span></li><li class="opt correct"><span class="mk">✓</span><span>If the container is in the trunk of the vehicle.</span></li><li class="opt"><span class="mk"></span><span>If the container is in the glove compartment.</span></li></ul>
+          <p class="exp">An opened container must ride in the <b>trunk</b>. Glove box and under the seat are both illegal.</p>
+        </div>
+      </li></ul>
+
+    <section class="block">
+      <h3>Another 25 from the handbook</h3>
+      <p class="secnote">Not official DMV sample questions — these are written from handbook rules that
+        the four sample tests never touch, weighted toward the categories people fail most.</p>
+      <ul class="qlist">
+      <li class="qcard" data-idx="d0">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">1</span>
+          <span class="qtext">On a two-lane road, when must you use a turnout area?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>When you are driving slower than traffic and five or more vehicles are following you</span></li><li class="opt"><span class="mk"></span><span>Only when a sign specifically instructs you to</span></li><li class="opt"><span class="mk"></span><span>Whenever another vehicle wants to pass</span></li></ul>
+          <p class="exp">Five or more vehicles behind you on a two-lane road where passing is unsafe makes using a turnout <b>mandatory</b>, not optional.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="d1">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">2</span>
+          <span class="qtext">How far may you legally drive in a centre left-turn lane?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>200 feet</span></li><li class="opt"><span class="mk"></span><span>500 feet</span></li><li class="opt"><span class="mk"></span><span>As far as you need to</span></li></ul>
+          <p class="exp">It's a turn-preparation lane, not a traffic lane — <b>200 feet</b> maximum.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="d2">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">3</span>
+          <span class="qtext">What do two solid white lines mean?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>A barrier between a normal lane and a preferential lane — never cross</span></li><li class="opt"><span class="mk"></span><span>You may change lanes if it is safe</span></li><li class="opt"><span class="mk"></span><span>The lane is about to end</span></li></ul>
+          <p class="exp">Double solid white separates regular lanes from HOV or ramp lanes. Wait for a broken line.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="d3">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">4</span>
+          <span class="qtext">A yellow pennant-shaped sign on the left side of the road means:</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>No Passing Zone</span></li><li class="opt"><span class="mk"></span><span>School zone ahead</span></li><li class="opt"><span class="mk"></span><span>Yield to merging traffic</span></li></ul>
+          <p class="exp">The pennant is unusual in being posted on the <i>left</i>. It marks a no-passing zone.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="d4">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">5</span>
+          <span class="qtext">What does a five-sided sign indicate?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>You are near a school</span></li><li class="opt"><span class="mk"></span><span>A railroad crossing</span></li><li class="opt"><span class="mk"></span><span>A hospital zone</span></li></ul>
+          <p class="exp">Five-sided = school. Slow down and stop for children in the crosswalk.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="d5">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">6</span>
+          <span class="qtext">Orange signs on a roadway indicate:</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>A construction or maintenance zone</span></li><li class="opt"><span class="mk"></span><span>A detour for trucks only</span></li><li class="opt"><span class="mk"></span><span>A scenic route</span></li></ul>
+          <p class="exp">Orange = roadwork. Fines double in active work zones.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="d6">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">7</span>
+          <span class="qtext">When may you cross a single set of double yellow lines?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>To turn into a driveway or make a legal U-turn</span></li><li class="opt"><span class="mk"></span><span>To pass a slow vehicle when the road ahead is clear</span></li><li class="opt"><span class="mk"></span><span>Never, under any circumstances</span></li></ul>
+          <p class="exp">You may cross to turn left into a driveway or private road, or to U-turn — but never to pass.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="d7">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">8</span>
+          <span class="qtext">What must you do before merging onto a freeway?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>Use the acceleration lane to match the speed of traffic</span></li><li class="opt"><span class="mk"></span><span>Stop at the end of the ramp and wait for a gap</span></li><li class="opt"><span class="mk"></span><span>Merge as early as possible at any speed</span></li></ul>
+          <p class="exp">Matching speed first is the whole purpose of the acceleration lane.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="d8">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">9</span>
+          <span class="qtext">Do Clean Air Vehicle decals still allow solo drivers into HOV lanes?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>No — the programme ended 30 September 2025</span></li><li class="opt"><span class="mk"></span><span>Yes, for all electric vehicles</span></li><li class="opt"><span class="mk"></span><span>Yes, but only during off-peak hours</span></li></ul>
+          <p class="exp">Worth knowing as an EV owner: the decal programme expired and no longer grants solo HOV access.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="d9">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">10</span>
+          <span class="qtext">In heavy rain, what is a good way to improve traction?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>Drive in the tire tracks of the vehicle ahead</span></li><li class="opt"><span class="mk"></span><span>Drive on the painted lane lines</span></li><li class="opt"><span class="mk"></span><span>Use your high beams</span></li></ul>
+          <p class="exp">The tracks ahead have displaced standing water. High beams in rain or fog reflect back at you.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="d10">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">11</span>
+          <span class="qtext">You are stopped on a freeway shoulder with a disabled vehicle. What is generally safest?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>Stay inside with your seat belt on until help arrives</span></li><li class="opt"><span class="mk"></span><span>Stand in front of the vehicle so you are visible</span></li><li class="opt"><span class="mk"></span><span>Walk along the shoulder to the nearest exit</span></li></ul>
+          <p class="exp">Stay belted inside unless the shoulder is too narrow or a guardrail makes it unsafe.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="d11">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">12</span>
+          <span class="qtext">What happens if you refuse a chemical test after a DUI arrest?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>An automatic one-year licence suspension</span></li><li class="opt"><span class="mk"></span><span>A warning on your first refusal</span></li><li class="opt"><span class="mk"></span><span>Nothing, refusing is your right</span></li></ul>
+          <p class="exp">Implied consent: refusal triggers an automatic <b>one-year</b> suspension on top of any DUI penalty.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="d12">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">13</span>
+          <span class="qtext">What is the BAC limit for a driver under 21 in California?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>0.01%</span></li><li class="opt"><span class="mk"></span><span>0.02%</span></li><li class="opt"><span class="mk"></span><span>0.05%</span></li></ul>
+          <p class="exp">California's zero-tolerance limit is <b>0.01%</b> — stricter than the 0.02% many states use.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="d13">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">14</span>
+          <span class="qtext">A solid white line of triangles across your lane means:</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>Yield to traffic or pedestrians ahead</span></li><li class="opt"><span class="mk"></span><span>Stop and wait for a signal</span></li><li class="opt"><span class="mk"></span><span>Lane ends immediately</span></li></ul>
+          <p class="exp">That's a yield line — sometimes called shark's teeth.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="d14">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">15</span>
+          <span class="qtext">What should you do when a lane is marked with unusually large broken lines?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>Be prepared for the lane to end or exit</span></li><li class="opt"><span class="mk"></span><span>Speed up, it is a passing lane</span></li><li class="opt"><span class="mk"></span><span>Treat it as a carpool lane</span></li></ul>
+          <p class="exp">Large broken lines flag an ending or exiting lane. Look for a sign telling you to merge or exit.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="d15">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">16</span>
+          <span class="qtext">Which is true about passing on the right?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>It is legal when there are two or more lanes going your direction</span></li><li class="opt"><span class="mk"></span><span>It is never legal in California</span></li><li class="opt"><span class="mk"></span><span>It is legal only on freeways</span></li></ul>
+          <p class="exp">Also legal when the driver ahead is turning left, or on a one-way street — but never off the paved road.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="d16">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">17</span>
+          <span class="qtext">How much space must you leave when passing a bicyclist?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>At least three feet</span></li><li class="opt"><span class="mk"></span><span>At least one foot</span></li><li class="opt"><span class="mk"></span><span>Whatever feels comfortable</span></li></ul>
+          <p class="exp">Three feet minimum. If you can't give three feet, don't pass yet.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="d17">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">18</span>
+          <span class="qtext">A bicycle at night must have a front lamp visible from:</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>300 feet</span></li><li class="opt"><span class="mk"></span><span>100 feet</span></li><li class="opt"><span class="mk"></span><span>500 feet</span></li></ul>
+          <p class="exp">Front white lamp 300 ft; rear red reflector or light 500 ft; pedal reflectors 200 ft.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="d18">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">19</span>
+          <span class="qtext">What does a diamond symbol painted on the road surface mean?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>Carpool / HOV lane</span></li><li class="opt"><span class="mk"></span><span>Bicycle lane</span></li><li class="opt"><span class="mk"></span><span>Bus-only lane</span></li></ul>
+          <p class="exp">Diamond plus the words Carpool Lane. Enter and exit only at designated openings.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="d19">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">20</span>
+          <span class="qtext">Two vehicles meet on a steep, narrow mountain road and neither can pass. Who yields?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>The vehicle facing downhill backs up</span></li><li class="opt"><span class="mk"></span><span>The vehicle facing uphill backs up</span></li><li class="opt"><span class="mk"></span><span>Whoever arrived second</span></li></ul>
+          <p class="exp">The uphill vehicle has right-of-way — the downhill driver has better control reversing.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="d20">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">21</span>
+          <span class="qtext">When is it legal to make a U-turn on a divided highway?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>Only where a designated opening in the divider is provided</span></li><li class="opt"><span class="mk"></span><span>Anywhere visibility exceeds 200 feet</span></li><li class="opt"><span class="mk"></span><span>Never on any divided highway</span></li></ul>
+          <p class="exp">Only at a provided opening. Never across a barrier, at a railroad crossing, or in a business district except at an intersection.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="d21">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">22</span>
+          <span class="qtext">You must be able to see how far in each direction to make a legal U-turn?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>200 feet</span></li><li class="opt"><span class="mk"></span><span>100 feet</span></li><li class="opt"><span class="mk"></span><span>500 feet</span></li></ul>
+          <p class="exp">Less than 200 feet of clear visibility each way and the U-turn is illegal.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="d22">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">23</span>
+          <span class="qtext">What is the minimum clear distance you should look for when parallel parking?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>A space at least three feet longer than your vehicle</span></li><li class="opt"><span class="mk"></span><span>A space exactly the length of your vehicle</span></li><li class="opt"><span class="mk"></span><span>Two feet longer than your vehicle</span></li></ul>
+          <p class="exp">Three feet longer gives you room to angle in without bumping.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="d23">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">24</span>
+          <span class="qtext">Which lane must you use on a highway with four or more lanes in your direction and no lane markings?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>Only the two lanes closest to the right edge</span></li><li class="opt"><span class="mk"></span><span>Any lane you choose</span></li><li class="opt"><span class="mk"></span><span>Only the far-left lane</span></li></ul>
+          <p class="exp">Applies to vehicles towing and to certain commercial vehicles — stay in the two rightmost lanes.</p>
+        </div>
+      </li>
+      <li class="qcard" data-idx="d24">
+        <button class="qhead" aria-expanded="false">
+          <span class="qnum">25</span>
+          <span class="qtext">How long do provisional (minor) licence restrictions last?</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="qbody">
+          <ul class="opts"><li class="opt correct"><span class="mk">✓</span><span>12 months</span></li><li class="opt"><span class="mk"></span><span>6 months</span></li><li class="opt"><span class="mk"></span><span>Until the driver turns 18, whichever comes first</span></li></ul>
+          <p class="exp">The first 12 months carry passenger and night-driving restrictions.</p>
+        </div>
+      </li></ul>
+    </section>
+  </div>
+
+  <div class="panel" id="cards" hidden>
+    <div class="fcwrap">
+      <div class="fcard" id="fcard" tabindex="0" role="button" aria-label="Flashcard — click to flip">
+        <div>
+          <div id="fcbody" class="fcfront"></div>
+          <div class="fchint" id="fchint">click to flip</div>
+        </div>
+      </div>
+      <div class="fcbar">
+        <button class="fcbtn" id="prev">← Prev</button>
+        <span class="fccount" id="count"></span>
+        <button class="fcbtn" id="next">Next →</button>
+      </div>
+      <div class="fcbar">
+        <button class="fcbtn" id="shuffle" style="flex:1">Shuffle</button>
+        <button class="fcbtn" id="reset" style="flex:1">Reset order</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Questions scraped from the California DMV’s official Class C sample tests; answers and explanations
+    verified against the <a href="https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/">California
+    Driver Handbook</a>. A study aid, not an official DMV document — the real test draws from a much larger
+    bank than these 37 questions.
+  </footer>
+</div>
+
+<script>
+const CARDS = [{"f": "Speed limit at a blind intersection?", "b": "15 mph"}, {"f": "Speed limit in an alley?", "b": "15 mph"}, {"f": "Uncontrolled railroad crossing, can’t see 400 ft?", "b": "15 mph"}, {"f": "Speed limit near a school when children are outside?", "b": "25 mph, within 500 feet"}, {"f": "Dim your high beams how far from oncoming traffic?", "b": "500 feet"}, {"f": "Dim your high beams how far behind another car?", "b": "300 feet"}, {"f": "Minimum following distance?", "b": "3 seconds"}, {"f": "Minimum passing distance from a cyclist?", "b": "3 feet"}, {"f": "How far before a turn must you signal?", "b": "100 feet"}, {"f": "BAC limit if you’re 21 or over?", "b": "0.08%"}, {"f": "BAC limit under 21?", "b": "0.01%"}, {"f": "BAC limit on a commercial licence?", "b": "0.04%"}, {"f": "Where must an opened alcohol container ride?", "b": "In the trunk"}, {"f": "Red curb?", "b": "No stopping, standing, or parking"}, {"f": "Blue curb?", "b": "Disabled placard or plate only"}, {"f": "White curb?", "b": "Loading passengers only"}, {"f": "Green curb?", "b": "Limited-time parking"}, {"f": "Yellow curb?", "b": "Loading passengers or freight"}, {"f": "Days to notify DMV when you sell a car?", "b": "5 days"}, {"f": "Days to transfer ownership when you buy?", "b": "10 days"}, {"f": "Days to register an out-of-state car as a new resident?", "b": "20 days"}, {"f": "Days to file an SR-1 after a collision?", "b": "10 days"}, {"f": "SR-1 required when?", "b": "Over $1,000 damage, or any injury or death"}, {"f": "Two sets of double yellow lines, 2 ft apart?", "b": "A barrier — never cross"}, {"f": "Right turn where there’s a bike lane?", "b": "Merge into the bike lane within 200 ft, then turn"}, {"f": "Which lane do you finish a right turn in?", "b": "The one closest to the right edge"}, {"f": "Left turn from a one-way onto a one-way?", "b": "Start in the far-left lane"}, {"f": "Flashing yellow signal?", "b": "Slow down, proceed with caution"}, {"f": "Flashing red signal?", "b": "Treat as a stop sign"}, {"f": "School bus flashing yellow?", "b": "Preparing to stop — slow down"}, {"f": "School bus flashing red?", "b": "Stop and remain stopped"}, {"f": "Driving in fog — which lights?", "b": "Low beams"}, {"f": "Dust or smoke across the road?", "b": "Headlights"}, {"f": "When must you obey a crossing guard?", "b": "Always"}, {"f": "Parking downhill — which way do the wheels point?", "b": "Into the curb"}, {"f": "Parking uphill with a curb?", "b": "Wheels away from curb, roll back to touch"}, {"f": "Parking on a hill with no curb?", "b": "Turn wheels right"}, {"f": "Two cars meet on a steep narrow road?", "b": "The uphill vehicle has right-of-way"}, {"f": "Can you be ticketed while driving the posted limit?", "b": "Yes — if conditions require slower"}, {"f": "What is the Basic Speed Law?", "b": "Never drive faster than is safe for conditions"}, {"f": "Headsets while driving?", "b": "Both ears illegal, one ear allowed"}, {"f": "Phone rings, no hands-free device?", "b": "Let it go to voicemail"}, {"f": "Can you park in a crosshatched area?", "b": "Never"}, {"f": "Green light but the intersection is blocked?", "b": "Wait until you can clear it completely"}, {"f": "Passing by driving off the paved road?", "b": "Never legal"}, {"f": "Being tailgated?", "b": "Change lanes and let them pass"}, {"f": "When are roads slickest in the rain?", "b": "The first several minutes"}, {"f": "Merging onto a highway — what speed?", "b": "At or near the speed of traffic"}, {"f": "Yellow pennant sign on the left?", "b": "No Passing Zone"}, {"f": "Five-sided sign?", "b": "School zone"}, {"f": "Diamond-shaped sign?", "b": "Warning — hazard ahead"}, {"f": "Round or X-shaped sign?", "b": "Railroad crossing"}, {"f": "Orange signs?", "b": "Construction zone — fines double"}, {"f": "White rectangular sign?", "b": "A regulatory rule you must obey"}, {"f": "Double solid white lines?", "b": "Never cross — lane barrier"}, {"f": "Broken white line?", "b": "Normal lane divider, changing is fine"}, {"f": "Single solid yellow on your side?", "b": "Don't pass"}, {"f": "Broken yellow on your side?", "b": "You may pass when safe"}, {"f": "Solid white triangles across the lane?", "b": "Yield line"}, {"f": "Large broken lines?", "b": "Lane is ending or exiting"}, {"f": "Diamond painted on the pavement?", "b": "Carpool / HOV lane"}, {"f": "Max distance in a centre left-turn lane?", "b": "200 feet"}, {"f": "When must you use a turnout?", "b": "5+ vehicles following on a two-lane road"}, {"f": "Minimum visibility for a legal U-turn?", "b": "200 feet each way"}, {"f": "Do CAV decals still allow solo HOV driving?", "b": "No — ended 30 Sept 2025"}, {"f": "Refusing a chemical test after DUI arrest?", "b": "Automatic 1-year suspension"}, {"f": "Fleeing police causing serious injury?", "b": "Up to 7 years in state prison"}, {"f": "Passing a stopped school bus — penalty?", "b": "Up to $1,000 and a 1-year suspension"}, {"f": "Bicycle front lamp visible from?", "b": "300 feet"}, {"f": "Bicycle rear reflector visible from?", "b": "500 feet"}, {"f": "Space when passing a cyclist?", "b": "3 feet minimum"}, {"f": "Heavy rain — improve traction how?", "b": "Follow the tire tracks ahead"}, {"f": "Tule fog — which lights?", "b": "Low beams"}, {"f": "Can't see at all in fog?", "b": "Pull completely off the road"}, {"f": "Parallel parking — space size?", "b": "3 feet longer than your car"}, {"f": "Stalled on a freeway shoulder?", "b": "Stay belted inside unless unsafe"}, {"f": "Passing on the right is legal when?", "b": "2+ lanes your way, or car ahead turning left, or one-way"}, {"f": "Provisional licence restrictions last?", "b": "12 months"}];
+
+// tabs
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click', function(){
+    document.querySelectorAll('.tab').forEach(function(x){ x.setAttribute('aria-selected','false'); });
+    t.setAttribute('aria-selected','true');
+    document.querySelectorAll('.panel').forEach(function(p){ p.hidden = (p.id !== t.dataset.p); });
+  });
+});
+
+// questions
+document.querySelectorAll('.qhead').forEach(function(h){
+  h.addEventListener('click', function(){
+    const card = h.closest('.qcard');
+    const open = card.classList.toggle('open');
+    h.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+});
+
+// flashcards
+let order = CARDS.map(function(_,i){ return i; });
+let pos = 0, flipped = false;
+const body = document.getElementById('fcbody');
+const hint = document.getElementById('fchint');
+const count = document.getElementById('count');
+
+function render(){
+  const c = CARDS[order[pos]];
+  if (flipped) {
+    body.className = 'fcback'; body.textContent = c.b; hint.textContent = 'click for question';
+  } else {
+    body.className = 'fcfront'; body.textContent = c.f; hint.textContent = 'click to flip';
+  }
+  count.textContent = (pos+1) + ' / ' + CARDS.length;
+}
+function flip(){ flipped = !flipped; render(); }
+function go(d){ pos = (pos + d + CARDS.length) % CARDS.length; flipped = false; render(); }
+
+document.getElementById('fcard').addEventListener('click', flip);
+document.getElementById('fcard').addEventListener('keydown', function(e){
+  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); }
+  if (e.key === 'ArrowRight') go(1);
+  if (e.key === 'ArrowLeft') go(-1);
+});
+document.getElementById('next').addEventListener('click', function(){ go(1); });
+document.getElementById('prev').addEventListener('click', function(){ go(-1); });
+document.getElementById('shuffle').addEventListener('click', function(){
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = order[i]; order[i] = order[j]; order[j] = t;
+  }
+  pos = 0; flipped = false; render();
+});
+document.getElementById('reset').addEventListener('click', function(){
+  order = CARDS.map(function(_,i){ return i; }); pos = 0; flipped = false; render();
+});
+render();
+</script>
+
+</body></html>
